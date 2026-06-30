@@ -1,19 +1,14 @@
-package org.example.managers;
+package org.example.collectionClasses.app.manager;
 
 import java.util.NoSuchElementException;
 import java.util.Scanner;
-
 public class InputManager {
-    private final Scanner scanner;
+    private Scanner scanner;
 
     public InputManager(Scanner scanner) {
         this.scanner = scanner;
     }
 
-    /**
-     * Reads the next line from input
-     * @return trimmed user input, or null if stream is closed
-     */
     public String nextLine() {
         try {
             if (scanner.hasNextLine()) {
@@ -23,5 +18,13 @@ public class InputManager {
             System.err.println("Input stream closed unexpectedly.");
         }
         return null;
+    }
+
+    public void setScanner(Scanner scanner) {
+        this.scanner = scanner;
+    }
+
+    public Scanner getScanner() {
+        return scanner;
     }
 }
