@@ -1,0 +1,194 @@
+package org.example.collectionClasses.commands;
+import java.io.Serializable;
+import org.example.collectionClasses.app.managers.CommandManager;
+import org.example.collectionClasses.app.managers.CommandResult;
+import org.example.collectionClasses.models.*;
+import org.example.collectionClasses.app.managers.CollectionManager;
+import org.example.collectionClasses.app.managers.InputManager;
+import org.example.collectionClasses.models.enums.OrganizationType;
+import org.example.collectionClasses.models.enums.Status;
+
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.util.Arrays;
+import java.util.Date;
+
+public class UpdateIdCommand implements Serializable {
+    private final CollectionManager collectionManager;
+    private final InputManager inputManager;
+    private static final long serialVersionUID = 1L;
+    public UpdateIdCommand(CollectionManager collectionManager, InputManager inputManager) {
+        this.collectionManager = collectionManager;
+        this.inputManager = inputManager;
+    }
+
+    public CommandResult execute(String argument) {
+        try {
+            if (argument == null || argument.isBlank()) {
+                return new CommandResult("Error: ID not provided.");
+            }
+
+            int id = Integer.parseInt(argument);
+            Worker oldWorker = collectionManager.getById(id);
+
+            if (oldWorker == null) {
+                return new CommandResult("Error: No worker with ID " + id + " found.");
+            }
+
+            System.out.println("Updating worker ID=" + id + ". Press Enter to keep current values:");
+
+            // 1. Собираем новые данные (сохраняем текущие значения, если ввод пустой)
+            String name = promptForUpdate("name", oldWorker.getName(), false);
+
+            // Координаты
+            int x = promptForIntUpdate("coordinates X", oldWorker.getCoordinates().getX());
+            double y = promptForDoubleUpdate("coordinates Y", oldWorker.getCoordinates().getY());
+            Coordinates newCoordinates = new Coordinates(x, y);
+
+            // Зарплата (может быть null)
+            Long newSalary = promptForLongUpdate("salary", oldWorker.getSalary(), true);
+
+            // Дата начала
+            Date newStartDate = promptForDateUpdate("start date", oldWorker.getStartDate());
+
+            // Дата окончания (может быть null)
+            ZonedDateTime newEndDate = promptForZonedDateTimeUpdate("end date", oldWorker.getEndDate());
+
+            // Статус
+            Status newStatus = promptForEnumUpdate("status", Status.values(), oldWorker.getStatus());
+
+            // Организация
+            System.out.println("\nOrganization details:");
+            float newTurnover = promptForFloatUpdate("turnover", oldWorker.getOrganization().getAnnualTurnover());
+            OrganizationType newType = promptForEnumUpdate("type", OrganizationType.values(), oldWorker.getOrganization().getType());
+
+            // Адрес
+            System.out.println("\nAddress details:");
+            String street = promptForUpdate("street", oldWorker.getOrganization().getOfficialAddress().getStreet(), true);
+            long lx = promptForLongUpdate("location X", oldWorker.getOrganization().getOfficialAddress().getTown().getX(), false);
+            double ly = promptForDoubleUpdate("location Y", oldWorker.getOrganization().getOfficialAddress().getTown().getY());
+            Long lz = promptForLongUpdate("location Z", oldWorker.getOrganization().getOfficialAddress().getTown().getZ(), false);
+            String locName = promptForUpdate("location name", oldWorker.getOrganization().getOfficialAddress().getTown().getName(), true);
+
+            Location newTown = new Location(lx, ly, lz, locName);
+            Address newAddress = new Address(street, newTown);
+            Organization newOrganization = new Organization(newTurnover, newType, newAddress);
+
+            // 2. Создаем обновленного работника
+            Worker updatedWorker = Worker.create(
+                    name,
+                    newCoordinates,
+                    newSalary,
+                    newStartDate,
+                    newEndDate,
+                    newStatus,
+                    newOrganization
+            );
+            updatedWorker.setId(id); // Сохраняем исходный ID
+
+            // 3. Заменяем в коллекции
+            collectionManager.removeById(id);
+            collectionManager.addWorker(updatedWorker);
+
+            return new CommandResult ("Worker ID=" + id + " updated successfully.");
+
+        } catch (NumberFormatException e) {
+            return new CommandResult ("Error: Invalid ID format.", false);
+        } catch (IllegalArgumentException e) {
+            return new CommandResult ("Error: " + e.getMessage(), false);
+        } catch (Exception e) {
+            return new CommandResult ("Error during update: " + e.getMessage(), false);
+        }
+    }
+
+    // Вспомогательные методы для ввода данных
+    private String promptForUpdate(String fieldName, String currentValue, boolean canBeNull) {
+        System.out.printf("Enter %s (current: %s):%n> ", fieldName, currentValue);
+        String input = inputManager.nextLine();
+        if (input.isBlank()) {
+            return currentValue;
+        }
+        if (input.equalsIgnoreCase("null") && canBeNull) {
+            return null;
+        }
+        return input;
+    }
+
+    private int promptForIntUpdate(String fieldName, int currentValue) {
+        System.out.printf("Enter %s (current: %d):%n> ", fieldName, currentValue);
+        String input = inputManager.nextLine();
+        return input.isBlank() ? currentValue : Integer.parseInt(input);
+    }
+
+    private double promptForDoubleUpdate(String fieldName, double currentValue) {
+        System.out.printf("Enter %s (current: %.2f):%n> ", fieldName, currentValue);
+        String input = inputManager.nextLine();
+        return input.isBlank() ? currentValue : Double.parseDouble(input);
+    }
+
+    private Long promptForLongUpdate(String fieldName, Long currentValue, boolean canBeNull) {
+        System.out.printf("Enter %s (current: %s):%n> ", fieldName, currentValue);
+        String input = inputManager.nextLine();
+        if (input.isBlank()) {
+            return currentValue;
+        }
+        if (input.equalsIgnoreCase("null") && canBeNull) {
+            return null;
+        }
+        return Long.parseLong(input);
+    }
+
+    private Date promptForDateUpdate(String fieldName, Date currentValue) {
+        System.out.printf("Enter %s (yyyy-MM-dd, current: %s):%n> ",
+                fieldName, new SimpleDateFormat("yyyy-MM-dd").format(currentValue));
+        String input = inputManager.nextLine();
+        return input.isBlank() ? currentValue :
+                Date.from(LocalDate.parse(input).atStartOfDay(ZoneId.systemDefault()).toInstant());
+    }
+
+    private ZonedDateTime promptForZonedDateTimeUpdate(String fieldName, ZonedDateTime currentValue) {
+        System.out.printf("Enter %s (yyyy-MM-ddTHH:mm:ss±hh:mm, current: %s):%n> ",
+                fieldName, currentValue != null ? currentValue.toString() : "null");
+        String input = inputManager.nextLine();
+        return input.isBlank() ? currentValue :
+                input.equalsIgnoreCase("null") ? null : ZonedDateTime.parse(input);
+    }
+
+    private float promptForFloatUpdate(String fieldName, float currentValue) {
+        System.out.printf("Enter %s (current: %.2f):%n> ", fieldName, currentValue);
+        String input = inputManager.nextLine();
+        return input.isBlank() ? currentValue : Float.parseFloat(input);
+    }
+
+    @SuppressWarnings("unchecked")
+    private <T extends Enum<T>> T promptForEnumUpdate(String fieldName, T[] values, T currentValue) {
+        System.out.printf("Enter %s (%s, current: %s):%n> ",
+                fieldName, Arrays.toString(values), currentValue);
+        String input = inputManager.nextLine();
+        return input.isBlank() ? currentValue : (T) Enum.valueOf(currentValue.getDeclaringClass(), input);
+    }
+    public CommandResult execute(String argument, Worker newWorker) {
+        try {
+            if (argument == null || argument.isBlank()) {
+                return new CommandResult("Error: ID not provided.", false);
+            }
+
+            int id = Integer.parseInt(argument);
+            Worker oldWorker = collectionManager.getById(id);
+
+            if (oldWorker == null) {
+                return new CommandResult("Error: No worker with ID " + id + " found.", false);
+            }
+
+            // Заменяем работника
+            collectionManager.removeById(id);
+            collectionManager.addWorker(newWorker);
+
+            return new CommandResult("Worker ID=" + id + " updated successfully.", true);
+        } catch (Exception e) {
+            return new CommandResult("Error during update: " + e.getMessage(), false);
+        }
+    }
+}

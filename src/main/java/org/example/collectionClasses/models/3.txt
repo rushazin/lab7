@@ -1,0 +1,2 @@
+show
+execute_script C:\Users\rusha\Desktop\lab5\src\main\java\org\example\collectionClasses\models\2.txt

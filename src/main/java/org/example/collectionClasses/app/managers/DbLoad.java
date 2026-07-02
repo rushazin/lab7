@@ -1,4 +1,4 @@
-package org.example.collectionClasses.app.manager;
+package org.example.collectionClasses.app.managers;
 
 import org.example.collectionClasses.models.Worker;
 

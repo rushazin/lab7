@@ -1,4 +1,4 @@
-package org.example.collectionClasses.app.manager;
+package org.example.collectionClasses.app.managers;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

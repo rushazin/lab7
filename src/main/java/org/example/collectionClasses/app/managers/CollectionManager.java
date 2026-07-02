@@ -1,4 +1,4 @@
-package org.example.collectionClasses.app.manager;
+package org.example.collectionClasses.app.managers;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
