@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 package org.example.collectionClasses.models;
 import java.io.Serializable;
 import lombok.Setter;
@@ -12,31 +13,57 @@ import org.example.collectionClasses.models.enums.Status;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+=======
+package org.example.models;
+
+import lombok.Setter;
+import org.example.models.enums.OrganizationType;
+import org.example.models.enums.Status;
+
+import java.time.LocalDateTime;
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893
 import java.time.ZonedDateTime;
 import java.util.Date;
 
 /**
  * Main class representing a Worker.
  */
+<<<<<<< HEAD
 public class Worker  implements Serializable{
     private static int idCounter = 0;
     private static final long serialVersionUID = 1L;
+=======
+public class Worker {
+    private static int idCounter = 1;
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893
 
     @Setter
     private int id; // auto
     private String name;
+<<<<<<< HEAD
     private org.example.collectionClasses.models.Coordinates coordinates;
+=======
+    private Coordinates coordinates;
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893
     private LocalDateTime creationDate; // auto
     private Long salary;
     private Date startDate;
     private ZonedDateTime endDate;
     private Status status;
+<<<<<<< HEAD
     private org.example.collectionClasses.models.Organization organization;
 
 
     public Worker(int id, String name, org.example.collectionClasses.models.Coordinates coordinates, LocalDateTime creationDate,
                   Long salary, Date startDate, ZonedDateTime endDate,
                   Status status, org.example.collectionClasses.models.Organization organization) {
+=======
+    private Organization organization;
+
+    public Worker(int id, String name, Coordinates coordinates, LocalDateTime creationDate,
+                  Long salary, Date startDate, ZonedDateTime endDate,
+                  Status status, Organization organization) {
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893
         if (id <= 0) throw new IllegalArgumentException("id must be > 0");
         if (name == null || name.isBlank()) throw new IllegalArgumentException("name cannot be null or empty");
         if (coordinates == null) throw new IllegalArgumentException("coordinates cannot be null");
@@ -55,6 +82,7 @@ public class Worker  implements Serializable{
         this.organization = organization;
     }
 
+<<<<<<< HEAD
     public static Worker create(String name, org.example.collectionClasses.models.Coordinates coordinates, Long salary,
                                 Date startDate, ZonedDateTime endDate,
                                 Status status, org.example.collectionClasses.models.Organization organization) {
@@ -68,6 +96,15 @@ public class Worker  implements Serializable{
         }
     }
 
+=======
+    public static Worker create(String name, Coordinates coordinates, Long salary,
+                                Date startDate, ZonedDateTime endDate,
+                                Status status, Organization organization) {
+        return new Worker(idCounter++, name, coordinates, LocalDateTime.now(),
+                salary, startDate, endDate, status, organization);
+    }
+
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893
     public static Worker fromCSV(String csvLine) {
         try {
             String[] tokens = csvLine.split(",", -1);
@@ -96,10 +133,17 @@ public class Worker  implements Serializable{
             String locName = tokens[index++];
             String street = tokens[index++];
 
+<<<<<<< HEAD
             org.example.collectionClasses.models.Coordinates coordinates = new org.example.collectionClasses.models.Coordinates(coordX, coordY);
             org.example.collectionClasses.models.Location location = new org.example.collectionClasses.models.Location(locX, locY, locZ, locName);
             org.example.collectionClasses.models.Address address = new org.example.collectionClasses.models.Address(street, location);
             org.example.collectionClasses.models.Organization organization = new org.example.collectionClasses.models.Organization(turnover, orgType, address);
+=======
+            Coordinates coordinates = new Coordinates(coordX, coordY);
+            Location location = new Location(locX, locY, locZ, locName);
+            Address address = new Address(street, location);
+            Organization organization = new Organization(turnover, orgType, address);
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893
 
             return new Worker(id, name, coordinates, creationDate, salary, startDate, endDate, status, organization);
         } catch (Exception e) {
@@ -148,7 +192,11 @@ public class Worker  implements Serializable{
         return name;
     }
 
+<<<<<<< HEAD
     public org.example.collectionClasses.models.Coordinates getCoordinates() {
+=======
+    public Coordinates getCoordinates() {
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893
         return coordinates;
     }
 
@@ -172,6 +220,7 @@ public class Worker  implements Serializable{
         return status;
     }
 
+<<<<<<< HEAD
     public org.example.collectionClasses.models.Organization getOrganization() {
         return organization;
     }
@@ -299,4 +348,10 @@ public class Worker  implements Serializable{
         }
         return Float.parseFloat(value);
     }
+=======
+    public Organization getOrganization() {
+        return organization;
+    }
+
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893
 }

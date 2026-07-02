@@ -1,5 +1,6 @@
 package org.example.client;
 
+<<<<<<< HEAD
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.example.client.ClientMain;
@@ -213,3 +214,7 @@ public class ClientMain2 {
 
     }
 }
+=======
+public class ClientMain2 {
+}
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893

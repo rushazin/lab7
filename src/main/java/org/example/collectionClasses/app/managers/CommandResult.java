@@ -1,5 +1,6 @@
 package org.example.collectionClasses.app.managers;
 
+<<<<<<< HEAD
 
 import lombok.Getter;
 
@@ -40,3 +41,7 @@ public class CommandResult implements Serializable {
         return data != null;
     }
 }
+=======
+public class CommandResult {
+}
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893

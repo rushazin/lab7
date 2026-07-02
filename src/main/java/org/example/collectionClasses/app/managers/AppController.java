@@ -1,5 +1,6 @@
 package org.example.collectionClasses.app.managers;
 
+<<<<<<< HEAD
 import org.example.collectionClasses.commands.*;
 import org.example.collectionClasses.models.Worker;
 
@@ -134,3 +135,7 @@ public class AppController {
         }
     }
 }
+=======
+public class AppController {
+}
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893

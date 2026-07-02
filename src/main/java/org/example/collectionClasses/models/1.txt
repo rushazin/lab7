@@ -1,4 +1,5 @@
 show
+<<<<<<< HEAD
 add
 John Doe
 100
@@ -14,4 +15,8 @@ Main Street
 200.5
 300
 Downtown
+=======
+reorder
+history
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893
 

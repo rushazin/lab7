@@ -1,5 +1,6 @@
 package org.example.server;
 
+<<<<<<< HEAD
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.example.collectionClasses.app.managers.AppController;
@@ -242,3 +243,19 @@ public class ConnectionHandler {
         //+ add
     }
 }
+=======
+
+import java.io.IOException;
+
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.nio.channels.SocketChannel;
+
+public class ConnectionHandler{
+
+}
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893

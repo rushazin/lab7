@@ -1,2 +1,6 @@
 show
+<<<<<<< HEAD
 execute_script C:\Users\rusha\Desktop\lab5\src\main\java\org\example\collectionClasses\models\2.txt
+=======
+execute_script C:\Users\rusha\IdeaProjects\lab5\src\main\java\org\example\4.txt
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893

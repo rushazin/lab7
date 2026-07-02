@@ -1,4 +1,5 @@
 package org.example.collectionClasses.commands;
+<<<<<<< HEAD
 import org.example.collectionClasses.app.managers.InputManager;
 import org.example.collectionClasses.models.*;
 import org.example.collectionClasses.models.enums.OrganizationType;
@@ -64,4 +65,8 @@ public class AddCommand_Interactive implements Serializable {
         }
         return inputManager.nextLine();
     }
+=======
+
+public class AddCommand_Interactive {
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893
 }

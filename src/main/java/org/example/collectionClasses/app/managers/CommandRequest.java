@@ -1,5 +1,6 @@
 package org.example.collectionClasses.app.managers;
 
+<<<<<<< HEAD
 import lombok.Getter;
 
 import java.io.Serial;
@@ -31,3 +32,7 @@ public class CommandRequest implements Serializable {
         this(commandLine, null, username, passwordHash);
     }
 }
+=======
+public class CommandRequest {
+}
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893

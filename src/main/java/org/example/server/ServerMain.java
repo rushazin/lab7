@@ -1,5 +1,6 @@
 package org.example.server;
 
+<<<<<<< HEAD
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.example.server.Server;
@@ -23,4 +24,7 @@ public class ServerMain {
             System.exit(1);
         }
     }
+=======
+public class ServerMain {
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893
 }

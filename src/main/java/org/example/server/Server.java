@@ -1,5 +1,6 @@
 package org.example.server;
 
+<<<<<<< HEAD
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.example.collectionClasses.app.managers.AppController;
@@ -263,3 +264,7 @@ public class Server {
         }
     }
 }
+=======
+public class Server {
+}
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893

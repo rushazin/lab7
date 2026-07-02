@@ -1,5 +1,6 @@
 package org.example.server;
 
+<<<<<<< HEAD
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -33,3 +34,7 @@ public class ConsoleListener implements Runnable {
         }
     }
 }
+=======
+public class ConsoleListener {
+}
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 package org.example.collectionClasses.app.managers;
 
 import org.apache.logging.log4j.LogManager;
@@ -6,11 +7,18 @@ import org.example.collectionClasses.models.Worker;
 import org.example.server.AuthenticationManager;
 
 import java.sql.*;
+=======
+package org.example.managers;
+
+import org.example.collectionClasses.models.Worker;
+
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893
 import java.time.ZonedDateTime;
 import java.util.*;
 
 /**
  * Manages the collection of Worker objects.
+<<<<<<< HEAD
  */public class CollectionManager {
     private Stack<Worker> workerStack;
     private final ZonedDateTime initializationDate;
@@ -21,10 +29,17 @@ import java.util.*;
                     "12345");
     private final DbLoad dbLoad = new DbLoad(dbManager);
     private  final AuthenticationManager authManager = new AuthenticationManager(dbManager);
+=======
+ */
+public class CollectionManager {
+    private final Stack<Worker> workerStack;
+    private final ZonedDateTime initializationDate;
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893
 
     public CollectionManager(Stack<Worker> loadedStack) {
         this.workerStack = loadedStack;
         this.initializationDate = ZonedDateTime.now();
+<<<<<<< HEAD
         updateWorkerIdCounter();
     }
     private void updateWorkerIdCounter() {
@@ -52,6 +67,10 @@ import java.util.*;
         workerStack.clear();
         workerStack.addAll(tempList);
     }
+=======
+    }
+
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893
     public void addWorker(Worker worker) {
         workerStack.push(worker);
     }
@@ -59,22 +78,35 @@ import java.util.*;
     public Stack<Worker> getCollection() {
         return workerStack;
     }
+<<<<<<< HEAD
     public void reloadCollectionFromDatabase() {
         this.workerStack = dbLoad.load();
     }
+=======
+
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893
     public String getInfo() {
         return "Collection type: " + workerStack.getClass().getName() + "\n" +
                 "Initialization date: " + initializationDate + "\n" +
                 "Number of elements: " + workerStack.size();
     }
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893
     public void clear() {
         workerStack.clear();
     }
 
     public String show() {
+<<<<<<< HEAD
 
+=======
+        if (workerStack.isEmpty()) {
+            return "The collection is empty.";
+        }
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893
         StringBuilder sb = new StringBuilder();
         for (Worker w : workerStack) {
             sb.append(w).append("\n");
@@ -83,6 +115,7 @@ import java.util.*;
     }
 
     public boolean removeById(long id) {
+<<<<<<< HEAD
         try {
             // Удаляем из БД
             boolean removed = dbLoad.removeFromDatabase(id);
@@ -138,6 +171,9 @@ import java.util.*;
             }
             return null;
         }
+=======
+        return workerStack.removeIf(worker -> worker.getId() == id);
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893
     }
 
     public void reorder() {
@@ -165,4 +201,8 @@ import java.util.*;
         }
         return null;
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> be02c84d75bfe39fae5d05cae60c2a72262cf893
